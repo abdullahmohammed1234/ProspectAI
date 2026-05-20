@@ -17,6 +17,9 @@ class MissionService:
         self.database = database
         self.agent = agent or ProspectAgent(database=database, ai_service=ai_service)
 
+    async def list_missions(self) -> list[MissionRead]:
+        return await self.database.list_missions()
+
     async def create_mission(self, payload: MissionCreate) -> MissionRead:
         return await self.database.create_mission(payload)
 

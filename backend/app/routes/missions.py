@@ -9,6 +9,12 @@ from app.services.ai_service import get_ai_service
 router = APIRouter(tags=["Missions"])
 
 
+
+@router.get("/missions", response_model=list[MissionRead])
+async def list_missions(request: Request) -> list[MissionRead]:
+    service = MissionService(get_database(request), ai_service=get_ai_service(request))
+    return await service.list_missions()
+
 @router.post("/missions", response_model=MissionRead, status_code=status.HTTP_201_CREATED)
 async def create_mission(payload: MissionCreate, request: Request) -> MissionRead:
     service = MissionService(get_database(request), ai_service=get_ai_service(request))

@@ -1,12 +1,13 @@
 import SidebarLayout from '../../../components/SidebarLayout'
 import LeadIntelligencePage from '../../../components/LeadIntelligencePage'
 import { getLead } from '../../../lib/mockData'
+import type { Lead } from '../../../types'
 
 type Props = { params: Promise<{ id: string }> }
 
 export default async function LeadDetails({ params }: Props) {
   const { id } = await params
-  const lead = getLead(id)
+  const lead = getLead(id) as Lead | undefined
 
   if (!lead) return (
     <SidebarLayout>
