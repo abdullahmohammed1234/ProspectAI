@@ -115,6 +115,11 @@ class InMemoryDatabase:
 
         return mission
 
+    async def list_missions(self) -> list[MissionRead]:
+        async with self.lock:
+            missions = list(self.missions.values())
+        return sorted(missions, key=lambda item: item.created_at, reverse=True)
+
     async def get_mission(self, mission_id: str) -> MissionRead | None:
         async with self.lock:
             return self.missions.get(mission_id)

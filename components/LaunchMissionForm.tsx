@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/navigation'
+import { createMission, startMission } from '../lib/api'
 
 interface FormData {
   serviceOffering: string
@@ -135,11 +136,24 @@ export default function LaunchMissionForm() {
 
     setIsSubmitting(true)
 
-    // Simulate AI processing
-    await new Promise(resolve => setTimeout(resolve, 2500))
+    try {
+      const mission = await createMission({
+        name: `${formData.targetIndustry} prospecting mission`,
+        objective: formData.serviceOffering,
+        target_market: `${formData.targetIndustry} ${formData.geography}`,
+        lead_count: 10,
+        outreach_style: formData.keywords || 'consultative',
+      })
 
-    // Redirect to execution timeline
-    router.push('/missions/execution')
+      await startMission(mission.id)
+      router.push('/missions')
+    } catch (error) {
+      setErrors({
+        submit: error instanceof Error ? error.message : 'Mission launch failed',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const formFields = [
